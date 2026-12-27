@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f4f6f9;
+    color: #0f172a;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #0369a1;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ferry-dash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.animate-ferry-dash {
+  animation: ferry-dash 1.8s linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+@keyframes gps-pulse {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-gps-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gps-pulse 2s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes map-rain {
+  from {
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    transform: translate3d(-10px, 18px, 0);
+  }
+}
+
+.animate-map-rain {
+  animation: map-rain 1.1s linear infinite;
+  will-change: transform;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes guide-ring {
+  0%, 100% {
+    outline: 2px solid rgba(3, 105, 161, 0.9);
+    outline-offset: 1px;
+  }
+  50% {
+    outline: 2px solid rgba(3, 105, 161, 0.2);
+    outline-offset: 3px;
+  }
+}
+
+.animate-guide-ring {
+  animation: guide-ring 1.6s ease-in-out infinite;
+}
+
+@keyframes depart-ripple {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+.animate-depart-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  stroke-width: 2;
+  animation: depart-ripple 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-depart-ripple-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  stroke-width: 1.8;
+  animation: depart-ripple 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes depart-launch {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.82;
+  }
+  28% {
+    transform: scale(1.26);
+    opacity: 1;
+  }
+  58% {
+    transform: scale(0.97);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-depart-launch {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: depart-launch 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes depart-headlight {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+  22% {
+    opacity: 0.68;
+    transform: scaleX(1.15);
+  }
+  70% {
+    opacity: 0.32;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.8);
+  }
+}
+
+.animate-depart-headlight {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: depart-headlight 1.5s ease-out both;
+}
+
+@keyframes depart-smoke {
+  0% {
+    opacity: 0.72;
+    transform: translate(0, 0) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-11px, 0) scale(1.9);
+  }
+}
+
+.animate-depart-smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: depart-smoke 0.95s ease-out both;
+}
+
+.animate-depart-smoke-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: depart-smoke 1.05s ease-out 0.22s both;
+}
+
+@keyframes depart-badge {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.82);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.06);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-13px) scale(0.95);
+  }
+}
+
+.animate-depart-badge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: depart-badge 2.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes depart-card {
+  0% {
+    background-color: rgba(209, 250, 229, 0.85);
+    box-shadow: inset 3px 0 0 #15803d;
+  }
+  65% {
+    background-color: rgba(236, 253, 245, 0.55);
+    box-shadow: inset 3px 0 0 #15803d;
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 transparent;
+  }
+}
+
+.animate-depart-card {
+  animation: depart-card 2.2s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ferry-dash,
+  .animate-gps-pulse,
+  .animate-map-rain,
+  .animate-toast-in,
+  .animate-guide-ring,
+  .animate-depart-ripple,
+  .animate-depart-ripple-2,
+  .animate-depart-launch,
+  .animate-depart-headlight,
+  .animate-depart-smoke,
+  .animate-depart-smoke-2,
+  .animate-depart-badge,
+  .animate-depart-card {
+    animation: none;
+  }
+}
+
+/* Scrollbar halus untuk panel ruang kendali */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
